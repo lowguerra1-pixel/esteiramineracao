@@ -10,6 +10,7 @@ maestro.py — mãos do Maestro no app Criativos (https://esteiramineracao.netli
   python maestro.py regras set roasSegue=1.5 vencedorVendas=20 diasRisco=10
   python maestro.py regras set niveis='[{"nome":"ouro","roas":3,"hookVisual":6,"hookFalado":6,"body":3}]'
   python maestro.py config set tetoDiarioUSD=8 criacaoAdiantada=10
+  python maestro.py config set agentesPausados=true|false   → pausa/reativa Copy, Criação, Analista e árvores automáticas
   python maestro.py decidir "texto" [--oferta SIGLA]   → grava uma DECISÃO (entra no contexto do Analista e do Copy)
   python maestro.py aprendizado "texto" [--oferta SIGLA]
   python maestro.py decisoes                     → lista as decisões registradas

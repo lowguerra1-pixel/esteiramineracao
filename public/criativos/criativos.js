@@ -1151,7 +1151,9 @@ async function tickAoVivo(primeira) {
     if (!r.ok) throw new Error('Não consegui gerar a planilha.');
     const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = `subida-${new Date().toISOString().slice(0, 10)}.csv`; a.click(); URL.revokeObjectURL(a.href);
   }, 'Planilha de subida baixada — anexe no chat do Subidor.'));
-  $('#vv_api')?.remove(); if (d.apiErro) $('#main').insertAdjacentHTML('afterbegin', d.apiErro.teto
+  $('#vv_api')?.remove(); if (d.apiErro) $('#main').insertAdjacentHTML('afterbegin', d.apiErro.pausa
+    ? `<div class="faixa amar" id="vv_api"><b>Agentes pausados:</b> ${esc(d.apiErro.msg)}</div>`
+    : d.apiErro.teto
     ? `<div class="faixa amar" id="vv_api"><b>Agentes parados pelo teto de gasto:</b> ${esc(d.apiErro.msg)}</div>`
     : `<div class="faixa verm" id="vv_api"><b>Agentes parados:</b> a API da Anthropic recusou (${esc(d.apiErro.msg)}). Recarregue créditos em console.anthropic.com → Plans &amp; Billing; a fila retoma sozinha.</div>`);
   api('/api/cr/agentes').then(renderEquipe).catch(() => {}).then(() => api('/api/cr/uso').then(renderUso).catch(() => {}));
