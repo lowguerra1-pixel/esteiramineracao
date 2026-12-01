@@ -198,3 +198,5 @@ Regras novas (em `regras`): `variacaoVendas` (padrão = `vencedorVendas`) e `roa
 - `POST /api/cr/cota/aplicar {ofertaId, cota, motivo?, mes?}` (gestor) grava em config `cr_cotas` e no log (`tipo: cota`).
 - Maestro: do dia 1 ao 5 o `estado.alertas` traz `tipo: cota` com a proposta baseada no mês anterior (uma vez por mês). `maestro.py cota [--mes AAAA-MM]` e `maestro.py cota-aplicar OF 240 --motivo "..."`.
 - Hub › Ofertas: barra enviados/cota, barra do zero/mínimo, ROI, proposta e botão "Aplicar".
+
+- **1 card = 1 anúncio** (01/12): a Criação entrega exatamente `config.hooksPorProjeto` (padrão 1) conceito(s) de hook por projeto; variação de body mantém o hook do pai. `POST /api/cr/config {hooksPorProjeto: n}` muda o padrão.
