@@ -741,9 +741,27 @@ function pageOfertas() {
         <div><span class="cap">Último vencedor</span><b class="${risco ? 'verm' : ''}">${po.diasSemVencedor === null || po.diasSemVencedor === undefined ? 'nunca' : `há ${po.diasSemVencedor} dias`}</b></div>
         <div><span class="cap">Próxima leva</span><b style="font-size:13.5px">${po.proximaLeva ? `${fmtData(po.proximaLeva.data)} · ${esc(po.proximaLeva.id)}` : '<span class="fraco">não planejada</span>'}</b></div>
       </div>
+      <div class="cota" data-cota="${esc(o.id)}"><span class="fraco">cota do mês: carregando…</span></div>
       <div class="row"><a class="btn sm" href="#/ofertas/${enc(o.id)}">Abrir</a><a class="btn ghost sm" href="#/board?oferta=${enc(o.id)}">Board</a></div></div>`;
   }).join('') || '<div class="vazio"><b>Nenhuma oferta ainda.</b>Crie a primeira com "+ Oferta".</div>'}</div>`;
   $('#nOf') && ($('#nOf').onclick = formNovaOferta);
+  carregarCotas();
+}
+// Cota mensal de ads por oferta (regra ROI): barra enviados/cota, piso de "do zero", ROI do mês e o degrau proposto.
+async function carregarCotas() {
+  let r; try { r = await api('/api/cr/cota'); } catch { return; }
+  for (const c of r.ofertas) {
+    const el = $(`[data-cota="${CSS.escape(c.ofertaId)}"]`); if (!el) continue;
+    const pct = Math.min(100, Math.round((c.enviados / c.cota) * 100)), pctN = Math.min(100, Math.round((c.enviadosNovos / c.novosMin) * 100));
+    const seta = c.proposta > c.cota ? `<span class="verde">↑ ${c.proposta}</span>` : c.proposta < c.cota ? `<span class="verm">↓ ${c.proposta}</span>` : '<span class="fraco">= mantém</span>';
+    el.innerHTML = `<div class="cota-l"><span><b>${c.enviados}</b>/${c.cota} ads no mês <small class="fraco">(${c.campanhasSemana} camp/sem)</small></span><span class="grow"></span><span title="${esc(c.motivo)}">ROI ${c.roi ?? '—'} · próximo mês ${seta}</span></div>
+      <div class="barra"><i style="width:${pct}%;background:var(--azul)"></i></div>
+      <div class="cota-l fraco"><span>do zero <b>${c.enviadosNovos}</b>/${c.novosMin} mín.</span><span class="grow"></span><span>gasto R$ ${fmtI(c.gasto)} ${c.usouCota ? '✓ cota usada' : `/ R$ ${fmtI(c.custoTeste)} de teste`}</span></div>
+      <div class="barra fina"><i style="width:${pctN}%;background:var(--amar)"></i></div>
+      ${admin() && c.proposta !== c.cota ? `<button class="btn ghost sm" data-aplicar="${esc(c.ofertaId)}" data-para="${c.proposta}">Aplicar ${c.proposta} no próximo mês</button>` : ''}`;
+    const b = el.querySelector('[data-aplicar]');
+    if (b) b.onclick = () => acao(() => api('/api/cr/cota/aplicar', { method: 'POST', body: { ofertaId: b.dataset.aplicar, cota: Number(b.dataset.para), motivo: c.motivo } }), `${c.ofertaId}: cota ${c.cota} → ${c.proposta}`).then(() => carregarCotas());
+  }
 }
 function formNovaOferta() {
   modal(`<h2>Nova oferta</h2><div class="form">

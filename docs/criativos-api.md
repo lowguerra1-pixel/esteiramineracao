@@ -188,3 +188,13 @@ Regras novas (em `regras`): `variacaoVendas` (padrão = `vencedorVendas`) e `roa
 - `POST /criativos/:id/entrega` aceita `drive: [{nome,id,link,subpasta}]`, `pastaDrive`, `leva`, `arquivoUrl`. `pedidos.py entregar` já faz os dois passos. CSV de subida ganhou a coluna `drive`.
 - Sync importa copy/título/vídeo dos anúncios (`importarCriativosMeta`, hora-bg, 25 por rodada; `POST /api/cr/importar-criativos-meta`).
 - Front: bloco **Origem** (pai com total/7d/CPA, campanha onde roda, hook do pai, o que muda) na ficha e no Aprovar.
+
+
+## Cota mensal de ads por oferta (regra ROI, 30/11 — João + Thiago)
+
+- Toda oferta começa em `regras.cotaBase` (160 ads/mês = 16 campanhas CBO 1-1-10 = 4/semana); `cotaNovosPct` (25%) obrigatoriamente do zero (sem pai / variável ângulo).
+- Fecho do mês: **ROI ≥ `cotaRoiSobe` (2) e gasto ≥ custo de teste da cota** (campanhas × `cotaCustoCampanha` R$ 300) → sobe um degrau de `cotaDegraus` [80,160,240,320,400]; **ROI < `cotaRoiDesce` (1)** → desce um degrau; senão mantém. ROI = receita ÷ gasto total da oferta no mês (bruto; `roiLiq` desconta `impostoPct`).
+- `GET /api/cr/cota?mes=AAAA-MM` → por oferta: cota, novosMin, enviados (projetos mandados ao editor no mês) / enviadosNovos, entregues, ritmoMes, gasto, receita, roi, custoTeste, usouCota, **proposta** + motivo, histórico.
+- `POST /api/cr/cota/aplicar {ofertaId, cota, motivo?, mes?}` (gestor) grava em config `cr_cotas` e no log (`tipo: cota`).
+- Maestro: do dia 1 ao 5 o `estado.alertas` traz `tipo: cota` com a proposta baseada no mês anterior (uma vez por mês). `maestro.py cota [--mes AAAA-MM]` e `maestro.py cota-aplicar OF 240 --motivo "..."`.
+- Hub › Ofertas: barra enviados/cota, barra do zero/mínimo, ROI, proposta e botão "Aplicar".

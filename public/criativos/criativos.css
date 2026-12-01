@@ -531,3 +531,8 @@ table.tl { background: var(--card); border: 1px solid var(--line); border-radius
 .pai-bloco .cap { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--fraco); display: flex; gap: 8px; align-items: center; }
 .pai-bloco .reg6.mini .v { font-size: 14px; } .pai-bloco .reg6.mini .l { font-size: 10.5px; }
 .pai-hook, .pai-muda { color: var(--tx); } .pai-camp { font-size: 12px; }
+
+.cota { margin: 10px 0 4px; font-size: 12.5px; display: grid; gap: 4px; }
+.cota .cota-l { display: flex; gap: 8px; align-items: baseline; }
+.cota .barra { height: 6px; background: #ffffff12; border-radius: 4px; overflow: hidden; } .cota .barra.fina { height: 3px; } .cota .barra i { display: block; height: 100%; }
+.cota button { justify-self: start; margin-top: 4px; }

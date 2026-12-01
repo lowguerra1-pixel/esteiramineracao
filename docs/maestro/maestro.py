@@ -204,6 +204,23 @@ def lucro():
     for x in L['serie']: print(f"  {x['dia']}  receita {x['receita']:>9}  gasto {x['gasto']:>9}  lucro {x['lucro']:>9} {'✓' if x['lucro'] >= L['metaDia'] else ''}")
 
 
+def cota(mes=None):
+    """Cota mensal de ads por oferta: cota vigente, produzidos no mês, ROI e o degrau proposto pro mês seguinte."""
+    r = api('/api/cr/cota' + (f'?mes={mes}' if mes else ''))
+    print(f"mês {r['mes']} · regra: ROI ≥ 2 e cota usada → sobe degrau · ROI < 1 → desce · 25% do zero obrigatório")
+    for c in r['ofertas']:
+        seta = '↑' if c['proposta'] > c['cota'] else '↓' if c['proposta'] < c['cota'] else '='
+        print(f"\n[{c['ofertaId']}] {c['nome']} ({c['estado']}) · cota {c['cota']}/mês ({c['campanhasSemana']} camp/sem, mín. {c['novosMin']} do zero)")
+        print(f"   enviados ao editor {c['enviados']} (do zero {c['enviadosNovos']}) · entregues {c['entregues']} · ritmo {c['ritmoMes']}/mês")
+        print(f"   gasto R$ {c['gasto']} · receita R$ {c['receita']} · {c['vendas']} vendas · ROI {c['roi'] if c['roi'] is not None else '—'} (líq. {c['roiLiq'] if c['roiLiq'] is not None else '—'}) · custo de teste R$ {c['custoTeste']} {'✓ usou' if c['usouCota'] else '✗ não usou'}")
+        print(f"   proposta {seta} {c['proposta']} — {c['motivo']}")
+
+
+def cota_aplicar(sigla, valor, motivo=None):
+    r = api('/api/cr/cota/aplicar', 'POST', {'ofertaId': sigla, 'cota': int(valor), 'motivo': motivo})
+    print(f"{r['ofertaId']}: cota {r['de']} → {r['para']}")
+
+
 def campanhas(sigla=None, dias=7):
     c = api(f"/api/cr/trafego/campanhas?dias={dias}" + (f"&oferta={sigla}" if sigla else ''))
     print(f"foto de verba: {c['fotoDe'] or 'ainda sem foto (roda sync-campanhas)'} · {len(c['linhas'])} conjuntos com gasto em {dias}d")
@@ -278,6 +295,8 @@ if __name__ == '__main__':
     elif cmd == 'oferta-set': oferta_set(pos[0], a[3:])
     elif cmd == 'enviar-briefing': enviar_briefing(pos[0], opt.get('--titulo'))
     elif cmd == 'lucro': lucro()
+    elif cmd == 'cota': cota(opt.get('--mes'))
+    elif cmd == 'cota-aplicar': cota_aplicar(pos[0], pos[1], opt.get('--motivo'))
     elif cmd == 'campanhas': campanhas(pos[0] if pos else None, int(opt.get('--dias', 7)))
     elif cmd == 'padroes': padroes(pos[0] if pos else None)
     elif cmd == 'experimento': experimento(pos[0], opt)
