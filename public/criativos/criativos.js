@@ -750,15 +750,20 @@ function pageOfertas() {
 // Cota mensal de ads por oferta (regra ROI): barra enviados/cota, piso de "do zero", ROI do mês e o degrau proposto.
 async function carregarCotas() {
   let r; try { r = await api('/api/cr/cota'); } catch { return; }
+  // Até o dia 5, a proposta de degrau é a do fechamento do mês anterior (a barra mostra o mês atual, que acabou de zerar).
+  const hoje = new Date(Date.now() - 3 * 3600e3); let ant = null;
+  if (hoje.getUTCDate() <= 5) { const m = new Date(Date.UTC(hoje.getUTCFullYear(), hoje.getUTCMonth() - 1, 1)).toISOString().slice(0, 7); try { ant = await api(`/api/cr/cota?mes=${m}`); } catch {} }
   for (const c of r.ofertas) {
+    const a = ant?.ofertas.find((x) => x.ofertaId === c.ofertaId);
+    if (a && !c.historico.some((h) => h.mes === r.mes)) { c.proposta = a.proposta; c.motivo = `fechamento de ${a.mes}: ${a.motivo}`; c.roiAnt = a.roi; }
     const el = $(`[data-cota="${CSS.escape(c.ofertaId)}"]`); if (!el) continue;
     const pct = Math.min(100, Math.round((c.enviados / c.cota) * 100)), pctN = Math.min(100, Math.round((c.enviadosNovos / c.novosMin) * 100));
     const seta = c.proposta > c.cota ? `<span class="verde">↑ ${c.proposta}</span>` : c.proposta < c.cota ? `<span class="verm">↓ ${c.proposta}</span>` : '<span class="fraco">= mantém</span>';
-    el.innerHTML = `<div class="cota-l"><span><b>${c.enviados}</b>/${c.cota} ads no mês <small class="fraco">(${c.campanhasSemana} camp/sem)</small></span><span class="grow"></span><span title="${esc(c.motivo)}">ROI ${c.roi ?? '—'} · próximo mês ${seta}</span></div>
+    el.innerHTML = `<div class="cota-l"><span><b>${c.enviados}</b>/${c.cota} ads no mês <small class="fraco">(${c.campanhasSemana} camp/sem)</small></span><span class="grow"></span><span title="${esc(c.motivo)}">ROI ${c.roi ?? '—'}${c.roiAnt !== undefined ? ` <small class="fraco">(mês passado ${c.roiAnt ?? '—'})</small>` : ''} · degrau ${seta}</span></div>
       <div class="barra"><i style="width:${pct}%;background:var(--azul)"></i></div>
       <div class="cota-l fraco"><span>do zero <b>${c.enviadosNovos}</b>/${c.novosMin} mín.</span><span class="grow"></span><span>gasto R$ ${fmtI(c.gasto)} ${c.usouCota ? '✓ cota usada' : `/ R$ ${fmtI(c.custoTeste)} de teste`}</span></div>
       <div class="barra fina"><i style="width:${pctN}%;background:var(--amar)"></i></div>
-      ${admin() && c.proposta !== c.cota ? `<button class="btn ghost sm" data-aplicar="${esc(c.ofertaId)}" data-para="${c.proposta}">Aplicar ${c.proposta} no próximo mês</button>` : ''}`;
+      ${admin() && c.proposta !== c.cota ? `<button class="btn ghost sm" data-aplicar="${esc(c.ofertaId)}" data-para="${c.proposta}">Aplicar ${c.proposta} este mês</button>` : ''}`;
     const b = el.querySelector('[data-aplicar]');
     if (b) b.onclick = () => acao(() => api('/api/cr/cota/aplicar', { method: 'POST', body: { ofertaId: b.dataset.aplicar, cota: Number(b.dataset.para), motivo: c.motivo } }), `${c.ofertaId}: cota ${c.cota} → ${c.proposta}`).then(() => carregarCotas());
   }
