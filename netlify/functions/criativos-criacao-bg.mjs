@@ -15,13 +15,13 @@ export default async (req) => {
   if (lock?.em && Date.now() - new Date(lock.em).getTime() < 12 * 60e3) { console.log('criacao já rodando desde', lock.em); return new Response('ocupado'); }
   await setConfig('cr_criacao_lock', { em: new Date().toISOString() });
   try {
-    const out = await rodarCriacao(ctx, { ids: b.ids, max: b.max || 5 });
+    const out = await rodarCriacao(ctx, { ids: b.ids, max: b.max || 5, forcar: !!b.forcar });
     console.log('criacao', out);
     await setConfig('cr_criacao_lock', {});
     // Sobrou aprovado sem projeto? Próxima rodada já.
     if (!b.ids?.length && out.projetos > 0 && !out.motivo) {
       const resto = await ctx.sb('esteira_cr_criativos?status=eq.aprovado&projeto=is.null&copy=not.is.null&select=id&limit=1');
-      if (resto.length) { const site = process.env.URL || 'https://esteiramineracao.netlify.app'; await fetch(`${site}/cr-criacao-bg`, { method: 'POST', headers: { 'x-cr-chave': chave, 'content-type': 'application/json' }, body: '{}' }).catch(() => {}); }
+      if (resto.length) { const site = process.env.URL || 'https://esteiramineracao.netlify.app'; await fetch(`${site}/cr-criacao-bg`, { method: 'POST', headers: { 'x-cr-chave': chave, 'content-type': 'application/json' }, body: JSON.stringify({ forcar: !!b.forcar }) }).catch(() => {}); }
     }
   }
   catch (e) { console.error(e); await setConfig('cr_criacao_lock', {}).catch(() => {}); await ctx.sb('esteira_cr_log', { method: 'POST', body: { tipo: 'criacao', resumo: `erro: ${e.message}` } }).catch(() => {}); }
