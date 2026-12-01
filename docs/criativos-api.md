@@ -178,3 +178,5 @@ Regras novas (em `regras`): `variacaoVendas` (padrão = `vencedorVendas`) e `roa
 - Experimentos: `GET/POST /api/cr/trafego/experimentos`, `PATCH /trafego/experimentos/:id {resultado, acerto}` — cada ação de verba/status com hipótese, foto das métricas na hora (`base`), data de releitura; alerta `experimento` em `/maestro/estado` quando vence.
 - DDL nova em `supabase/schema.sql` (seção Tráfego): `esteira_cr_campanhas_dia`, `esteira_cr_experimentos` — rodar no SQL editor.
 - Front sugerido: aba **Tráfego** (lucro/dia vs meta, conjuntos com semáforo, experimentos abertos) — por enquanto só pela skill.
+
+- (30/11) Porta de **volume**: `regras.volumeVendas` (50) e `regras.volumeRoas` (1,5) — criativo com ≥ 50 vendas e ROAS ≥ 1,5 conta como vencedor/pode variar mesmo abaixo de `roasVencedor`. Vencedor também exige gasto nos últimos 7 dias. Pausa geral: `config {agentesPausados}`.
