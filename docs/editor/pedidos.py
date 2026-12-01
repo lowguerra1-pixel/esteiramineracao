@@ -6,7 +6,10 @@ Copie para CLAUDE-EDITOR/_SISTEMA/engine/pedidos.py.
   python pedidos.py listar                      → cards aprovados/em produção com projeto (a "fila do Editor")
   python pedidos.py baixar <CODIGO>             → cria PROJETOS/<CODIGO>/ com demanda.md, copy.txt, leva.json, planos/_roteiro.json, takes.md
                                                   e marca o card como "em produção"
-  python pedidos.py entregar <CODIGO> <pasta>   → registra a entrega (arquivos da pasta, hooks, takes usados) e as marcações do leva.json
+  python pedidos.py entregar <CODIGO> <pasta> [--leva NOME] [--sem-drive]
+                                               → sobe os arquivos pro Drive (KAIAN DIGITAL/CRIATIVOS/<OFERTA>/<AAAA-MM-DD>-<leva>/FINAIS|TAKES|HOOK|BODY|AUDIO)
+                                                 e registra a entrega (links do Drive, hooks, takes usados, marcações do leva.json).
+                                                 Na <pasta>: os finais (mp4/png/jpg) ficam na raiz ou em FINAIS/; peças em HOOK/, BODY/, AUDIO/, TAKES/ (se existirem).
   python pedidos.py prontos [arquivo.csv]       → cards ENTREGUES pelo Editor esperando subir no Meta (a "fila do Subidor");
                                                   com arquivo.csv, grava a planilha de subida (nome do anúncio, arquivo, pasta, copy, UTM)
   python pedidos.py takes <SIGLA>               → lista o banco de takes da oferta
@@ -107,16 +110,44 @@ def baixar(codigo):
     print(f'Projeto em {pasta}. Card marcado como em produção.')
 
 
-def entregar(codigo, pasta):
+MIME = {'.mp4': 'video/mp4', '.mov': 'video/quicktime', '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.mp3': 'audio/mpeg', '.wav': 'audio/wav', '.m4a': 'audio/mp4', '.json': 'application/json', '.md': 'text/markdown', '.txt': 'text/plain'}
+
+
+def subir_drive(codigo, arquivo, subpasta, leva=None):
+    """Sobe um arquivo pro Drive pela sessão resumível que o app abre. Devolve {nome, id, link, subpasta}."""
+    arquivo = pathlib.Path(arquivo)
+    tipo = MIME.get(arquivo.suffix.lower(), 'application/octet-stream')
+    tamanho = arquivo.stat().st_size
+    sess = api(f'/api/cr/criativos/{urllib.parse.quote(codigo)}/upload', 'POST', {'nome': arquivo.name, 'tipo': tipo, 'tamanho': tamanho, 'subpasta': subpasta, 'leva': leva})
+    with open(arquivo, 'rb') as fh:
+        req = urllib.request.Request(sess['uploadUrl'], data=fh.read(), method='PUT', headers={'content-type': tipo, 'content-length': str(tamanho)})
+        with urllib.request.urlopen(req, timeout=600) as r:
+            meta = json.load(r)
+    return {'nome': arquivo.name, 'id': meta.get('id'), 'link': meta.get('webViewLink'), 'subpasta': subpasta, 'pastaUrl': sess.get('pastaUrl'), 'levaPasta': sess.get('levaPasta')}
+
+
+def entregar(codigo, pasta, leva_nome=None, sem_drive=False):
     pasta = pathlib.Path(pasta)
-    arquivos = sorted(f.name for f in pasta.glob('*.mp4')) + sorted(f.name for f in pasta.glob('*.png')) + sorted(f.name for f in pasta.glob('*.jpg'))
+    finais_dir = pasta / 'FINAIS' if (pasta / 'FINAIS').is_dir() else pasta
+    arquivos = sorted(f.name for f in finais_dir.glob('*.mp4')) + sorted(f.name for f in finais_dir.glob('*.png')) + sorted(f.name for f in finais_dir.glob('*.jpg'))
+    drive = []
+    if not sem_drive:
+        for nome in arquivos:
+            drive.append(subir_drive(codigo, finais_dir / nome, 'FINAIS', leva_nome)); print(f"  Drive FINAIS/{nome} ok")
+        for sub in ('HOOK', 'BODY', 'AUDIO', 'TAKES'):
+            d = pasta / sub
+            if d.is_dir():
+                for f in sorted(d.iterdir()):
+                    if f.is_file() and f.suffix.lower() in MIME:
+                        drive.append(subir_drive(codigo, f, sub, leva_nome)); print(f"  Drive {sub}/{f.name} ok")
     proj = RAIZ / codigo.split('-')[0] / 'PROJETOS' / codigo / 'leva.json'
     leva = json.loads(proj.read_text(encoding='utf-8')) if proj.exists() else {}
     hooks = [{'id': h.get('id'), 'codigoHook': h.get('codigo_hook'), 'entrega': h.get('entrega'), 'formato': h.get('formato'), 'conceito': h.get('conceito')} for h in leva.get('hooks', [])]
     takes = sorted({t for h in leva.get('hooks', []) for t in h.get('takes', [])} | set(leva.get('takes_usados', [])))
     rejeitados = [{'id': r.get('id'), 'take': r.get('take'), 'motivo': r.get('motivo')} for r in leva.get('rejeitados', [])]
-    r = api(f'/api/cr/criativos/{codigo}/entrega', 'POST', {'pasta': str(pasta), 'arquivos': arquivos, 'hooks': hooks, 'takesUsados': takes, 'rejeitados': rejeitados, 'marcacoes': leva.get('marcacoes') or None, 'nota': leva.get('registro', {}).get('body') or None})
-    print(f"Entrega registrada: {len(arquivos)} arquivo(s), {len(hooks)} hook(s). Status: {r['status']}. Avise para subir na biblioteca do Meta.")
+    finais_drive = [d for d in drive if d['subpasta'] == 'FINAIS']
+    r = api(f'/api/cr/criativos/{urllib.parse.quote(codigo)}/entrega', 'POST', {'pasta': str(pasta), 'arquivos': arquivos, 'drive': drive or None, 'pastaDrive': (drive[0]['pastaUrl'] if drive else None), 'leva': leva_nome, 'arquivoUrl': (finais_drive[0]['link'] if finais_drive else None), 'hooks': hooks, 'takesUsados': takes, 'rejeitados': rejeitados, 'marcacoes': leva.get('marcacoes') or None, 'nota': leva.get('registro', {}).get('body') or None})
+    print(f"Entrega registrada: {len(arquivos)} arquivo(s) ({len(drive)} no Drive{', pasta ' + drive[0]['levaPasta'] if drive else ''}), {len(hooks)} hook(s). Status: {r['status']}. Avise para subir no Meta.")
 
 
 def takes(sigla):
@@ -130,7 +161,9 @@ if __name__ == '__main__':
     cmd = a[0]
     if cmd == 'listar': listar()
     elif cmd == 'baixar': baixar(a[1])
-    elif cmd == 'entregar': entregar(a[1], a[2])
+    elif cmd == 'entregar':
+        opt = {a[i]: a[i + 1] for i in range(len(a) - 1) if a[i].startswith('--')}
+        entregar(a[1], a[2], opt.get('--leva'), '--sem-drive' in a)
     elif cmd == 'prontos': prontos(a[1] if len(a) > 1 else None)
     elif cmd == 'takes': takes(a[1])
     elif cmd == 'take-ok': print(api(f'/api/cr/takes/{a[1]}', 'PATCH', {'arquivoUrl': a[2], 'ferramenta': a[3] if len(a) > 3 else 'ChatGPT+Grok'}))

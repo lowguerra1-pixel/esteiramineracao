@@ -461,6 +461,28 @@ async function aprovarLote() {
     if (r) { toast(`${r.aprovados} aprovados ✓ — o Diretor de Criação já começou.`); await recarregar(); route(); }
   };
 }
+// Bloco "de onde vem": o pai com números (total e 7d), campanha/conjunto onde roda, o hook dele e o que muda neste card.
+function blocoPai(c) {
+  if (!c.paiId) return '';
+  const p = criativo(c.paiId);
+  if (!p) return `<div class="pai-bloco"><div class="cap">Origem</div><div class="fraco">pai <a href="#" data-ficha="${esc(c.paiId)}">${esc(c.paiId)}</a> (sem ficha no app)</div></div>`;
+  const T = p.total || {}, D = p.d7 || {};
+  const m = (v, l) => `<div><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  setTimeout(carregarCampanhaDoPai, 50);
+  return `<div class="pai-bloco" id="pai_${esc(p.id)}"><div class="cap">Origem · <a href="#" data-ficha="${esc(p.id)}">${esc(p.id)}</a> ${chipSt(p.status)}</div>
+    <div class="reg6 mini"><div class="reg6">${m(fmtR(T.gasto), 'gasto total')}${m(fmtI(T.vendas), 'vendas')}${m(`<span class="${roasCls(T.roas)}">${fmtRoas(T.roas)}</span>`, 'ROAS total')}${m(fmtR(T.cpa), 'CPA')}${m(`<span class="${roasCls(D.roas)}">${fmtRoas(D.roas)}</span>`, 'ROAS 7d')}${m(fmtI(D.vendas), 'vendas 7d')}</div></div>
+    ${p.hook ? `<div class="pai-hook"><b>hook do pai:</b> ${esc(p.hook.slice(0, 160))}</div>` : ''}
+    <div class="pai-camp fraco" data-pai-ads="${esc(p.id)}">campanha: carregando…</div>
+    ${c.variavel ? `<div class="pai-muda">testa ${chipVar(c.variavel)}${c.muda ? ` — ${esc(c.muda)}` : c.hipotese ? ` — ${esc(c.hipotese.slice(0, 220))}` : ''}</div>` : ''}
+  </div>`;
+}
+async function carregarCampanhaDoPai() {
+  for (const el of $$('[data-pai-ads]')) {
+    if (el.dataset.ok) continue; el.dataset.ok = '1';
+    try { const ads = await api(`/api/cr/criativos/${enc(el.dataset.paiAds)}/ads`); const camps = [...new Set(ads.map((a) => a.campaign_name))].filter(Boolean); el.innerHTML = camps.length ? `<b>campanha:</b> ${camps.slice(0, 3).map(esc).join(' · ')}${camps.length > 3 ? ` +${camps.length - 3}` : ''}` : 'sem anúncio ligado no Meta'; }
+    catch { el.textContent = ''; }
+  }
+}
 function linhaRastreio(c) {
   const p = c.paiId ? criativo(c.paiId) : null;
   const partes = [];
@@ -485,6 +507,7 @@ function detalheAprovar() {
   const bloco = (t, v, cls = '') => `<div class="bloco"><div class="cap">${t}</div><div class="txt ${cls}">${v ? esc(v) : '<span class="fraco">—</span>'}</div></div>`;
   el.innerHTML = `
     ${linhaRastreio(c)}
+    ${blocoPai(c)}
     <div class="cab"><input class="ided" id="ap_id" value="${esc(c.id)}" title="Nome do anúncio no Meta — edite e tecle Enter para renomear"></div>
     <div class="meta"><span class="chip">${esc(oferta(c.ofertaId)?.nome || c.ofertaId)}</span>${chipTipo(c.tipo)}${c.formato ? `<span class="chip f">${esc(c.formato)}</span>` : ''}<a href="#" data-ficha="${esc(c.id)}" style="margin-left:auto;font-size:12.5px">Ficha completa</a></div>
     ${rv ? `<div class="revisor"><div class="n ${rv.n >= 8 ? 'verde' : rv.n >= 6 ? 'amar' : 'verm'}">${fmtN(rv.n, rv.n % 1 ? 1 : 0)}<small>/10</small></div><div><div class="cap">Nota do Revisor</div>${rv.motivos ? `<div style="margin-top:4px">${esc(rv.motivos)}</div>` : ''}${rv.ajustes ? `<div class="fraco" style="margin-top:6px;font-size:13px"><b style="color:var(--amar)">Ajustes:</b> ${esc(rv.ajustes)}</div>` : ''}</div></div>` : ''}
@@ -889,6 +912,7 @@ async function abrirFicha(id) {
     <div class="reg6">${m(fmtR(T.gasto), 'Gasto total')}${m(fmtI(T.vendas), 'Vendas')}${m(fmtR(T.receita), 'Receita')}${m(`<span class="${roasCls(T.roas)}">${fmtRoas(T.roas)}</span>`, 'ROAS total')}${m(`<span class="${roasCls(D.roas)}">${fmtRoas(D.roas)}</span>`, 'ROAS 7d')}${m(fmtR(T.cpa), 'CPA')}</div>
     <div class="reg6">${m(fmtN(T.hookRate), 'Hook %')}${m(fmtN(T.holdRate), 'Hold %')}${m(fmtN(T.ctr), 'CTR %')}${m(fmtN(T.conversao), 'Conversão %')}${m(fmtI(T.ic), 'IC')}${m(fmtI(T.reembolsos), 'Reembolsos')}</div>
     <div id="g_serie" class="fraco" style="font-size:12.5px;margin-top:10px">carregando o dia a dia…</div>
+    ${blocoPai(c)}
     <div class="acoes">${prox.map((s) => `<button class="btn sm ${s === 'aprovado' || s === 'vencedor' ? 'ok' : s === 'morto' ? 'danger' : 'ghost'}" data-para="${s}">${s === 'aprovado' ? 'Aprovar' : s === 'briefing' && c.status === 'revisao' ? 'Devolver' : '→ ' + STATUS_NOME[s]}</button>`).join('')}
       <span style="flex:1"></span><button class="btn ghost sm" id="g_dis" ${c.copy && c.copy.trim().length >= 20 ? '' : 'disabled title="Cole a copy na ficha antes"'}>Dissecar</button></div>
     <div class="form">
@@ -922,7 +946,7 @@ async function abrirFicha(id) {
     if (r !== undefined) { await recarregar(); route(); abrirFicha(c.id); }
   };
   const carregarApr = () => api(`/api/cr/aprendizados?criativo=${enc(c.id)}`).then((r) => { const el = $('#g_apr'); if (el) { el.className = ''; el.innerHTML = listaAprendizados(r) || '<div class="fraco">Nenhum ainda.</div>'; } }).catch((e) => { const el = $('#g_apr'); if (el) el.textContent = e.message; });
-  carregarApr();
+  carregarApr(); carregarCampanhaDoPai();
   try {
     const serie = await api(`/api/cr/criativos/${enc(c.id)}/serie`);
     const el = $('#g_serie'); if (!el) return;

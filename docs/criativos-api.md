@@ -180,3 +180,11 @@ Regras novas (em `regras`): `variacaoVendas` (padrão = `vencedorVendas`) e `roa
 - Front sugerido: aba **Tráfego** (lucro/dia vs meta, conjuntos com semáforo, experimentos abertos) — por enquanto só pela skill.
 
 - (30/11) Porta de **volume**: `regras.volumeVendas` (50) e `regras.volumeRoas` (1,5) — criativo com ≥ 50 vendas e ROAS ≥ 1,5 conta como vencedor/pode variar mesmo abaixo de `roasVencedor`. Vencedor também exige gasto nos últimos 7 dias. Pausa geral: `config {agentesPausados}`.
+
+
+## Entrega no Drive (30/11)
+
+- `POST /api/cr/criativos/:id/upload { nome, tipo, tamanho, subpasta: FINAIS|TAKES|HOOK|BODY|AUDIO, leva? }` → `{ uploadUrl, pastaId, pastaUrl, levaPasta }`. O cliente faz `PUT` dos bytes na `uploadUrl` (sessão resumível do Google; a resposta traz `id` e `webViewLink`). Pasta: `KAIAN DIGITAL/CRIATIVOS/<OFERTA>/<AAAA-MM-DD>-<leva>/<subpasta>` (raiz configurável `drivePastaCriativos`).
+- `POST /criativos/:id/entrega` aceita `drive: [{nome,id,link,subpasta}]`, `pastaDrive`, `leva`, `arquivoUrl`. `pedidos.py entregar` já faz os dois passos. CSV de subida ganhou a coluna `drive`.
+- Sync importa copy/título/vídeo dos anúncios (`importarCriativosMeta`, hora-bg, 25 por rodada; `POST /api/cr/importar-criativos-meta`).
+- Front: bloco **Origem** (pai com total/7d/CPA, campanha onde roda, hook do pai, o que muda) na ficha e no Aprovar.
