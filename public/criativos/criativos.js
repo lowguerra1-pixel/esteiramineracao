@@ -466,21 +466,26 @@ function blocoPai(c) {
   if (!c.paiId) return '';
   const p = criativo(c.paiId);
   if (!p) return `<div class="pai-bloco"><div class="cap">Origem</div><div class="fraco">pai <a href="#" data-ficha="${esc(c.paiId)}">${esc(c.paiId)}</a> (sem ficha no app)</div></div>`;
-  const T = p.total || {}, D = p.d7 || {};
-  const m = (v, l) => `<div><div class="v">${v}</div><div class="l">${l}</div></div>`;
+  const T = p.total || {};
+  const lucro = ok(T.receita) && ok(T.gasto) ? T.receita - T.gasto : null;
+  const m = (v, l, cls = '') => `<div class="mt"><div class="v ${cls}">${v}</div><div class="l">${l}</div></div>`;
   setTimeout(carregarCampanhaDoPai, 50);
-  return `<div class="pai-bloco" id="pai_${esc(p.id)}"><div class="cap">Origem · <a href="#" data-ficha="${esc(p.id)}">${esc(p.id)}</a> ${chipSt(p.status)}</div>
-    <div class="reg6 mini"><div class="reg6">${m(fmtR(T.gasto), 'gasto total')}${m(fmtI(T.vendas), 'vendas')}${m(`<span class="${roasCls(T.roas)}">${fmtRoas(T.roas)}</span>`, 'ROAS total')}${m(fmtR(T.cpa), 'CPA')}${m(`<span class="${roasCls(D.roas)}">${fmtRoas(D.roas)}</span>`, 'ROAS 7d')}${m(fmtI(D.vendas), 'vendas 7d')}</div></div>
-    ${p.hook ? `<div class="pai-hook"><b>hook do pai:</b> ${esc(p.hook.slice(0, 160))}</div>` : ''}
-    <div class="pai-camp fraco" data-pai-ads="${esc(p.id)}">campanha: carregando…</div>
-    ${c.variavel ? `<div class="pai-muda">testa ${chipVar(c.variavel)}${c.muda ? ` — ${esc(c.muda)}` : c.hipotese ? ` — ${esc(c.hipotese.slice(0, 220))}` : ''}</div>` : ''}
+  return `<div class="pai-bloco" id="pai_${esc(p.id)}">
+    <div class="cap">Origem ${chipSt(p.status)}</div>
+    <div class="pai-nome">Ad variado: <a href="#" data-ficha="${esc(p.id)}" title="nome exato do anúncio no Meta / Utmify">${esc(p.id)}</a>${c.variavel ? ` <span class="fraco">· testa</span> ${chipVar(c.variavel)}` : ''}</div>
+    <div class="pai-met">${m(fmtR(T.gasto), 'Gasto')}${m(fmtI(T.vendas), 'Vendas')}${m(fmtRoas(T.roas), 'ROAS', roasCls(T.roas))}${m(fmtR(T.cpa), 'CPA')}${m(fmtR(lucro), 'Lucro', lucro === null ? '' : lucro >= 0 ? 'verde' : 'verm')}</div>
+    <div class="pai-camp" data-pai-ads="${esc(p.id)}"><span class="fraco">campanha: carregando…</span></div>
   </div>`;
 }
 async function carregarCampanhaDoPai() {
   for (const el of $$('[data-pai-ads]')) {
     if (el.dataset.ok) continue; el.dataset.ok = '1';
-    try { const ads = await api(`/api/cr/criativos/${enc(el.dataset.paiAds)}/ads`); const camps = [...new Set(ads.map((a) => a.campaign_name))].filter(Boolean); el.innerHTML = camps.length ? `<b>campanha:</b> ${camps.slice(0, 3).map(esc).join(' · ')}${camps.length > 3 ? ` +${camps.length - 3}` : ''}` : 'sem anúncio ligado no Meta'; }
-    catch { el.textContent = ''; }
+    try {
+      const ads = await api(`/api/cr/criativos/${enc(el.dataset.paiAds)}/ads`);
+      const vistos = new Set(); const linhas = [];
+      for (const a of ads) { const k = `${a.campaign_name}|${a.adset_name}`; if (!a.campaign_name || vistos.has(k)) continue; vistos.add(k); linhas.push(`<div><span class="fraco">campanha</span> <b class="sel">${esc(a.campaign_name)}</b>${a.adset_name ? ` <span class="fraco">· conjunto</span> <span class="sel">${esc(a.adset_name)}</span>` : ''}</div>`); }
+      el.innerHTML = linhas.length ? linhas.slice(0, 3).join('') + (linhas.length > 3 ? `<div class="fraco">+${linhas.length - 3} conjuntos</div>` : '') : '<span class="fraco">sem anúncio ligado no Meta</span>';
+    } catch { el.textContent = ''; }
   }
 }
 function linhaRastreio(c) {

@@ -527,12 +527,10 @@ table.tl { background: var(--card); border: 1px solid var(--line); border-radius
 .briefing { padding: 12px 0; border-bottom: 1px solid var(--line); }
 .briefing pre { white-space: pre-wrap; font: inherit; margin: 6px 0 0; line-height: 1.5; }
 
-.pai-bloco { background: #2EE59D0d; border: 1px solid #2EE59D33; border-radius: 10px; padding: 10px 14px; margin: 10px 0 14px; font-size: 13px; display: grid; gap: 6px; }
+.pai-bloco { background: #2EE59D0d; border: 1px solid #2EE59D33; border-radius: 10px; padding: 12px 14px; margin: 10px 0 14px; font-size: 13px; display: grid; gap: 8px; }
 .pai-bloco .cap { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--fraco); display: flex; gap: 8px; align-items: center; }
-.pai-bloco .reg6.mini .v { font-size: 14px; } .pai-bloco .reg6.mini .l { font-size: 10.5px; }
-.pai-hook, .pai-muda { color: var(--tx); } .pai-camp { font-size: 12px; }
-
-.cota { margin: 10px 0 4px; font-size: 12.5px; display: grid; gap: 4px; }
-.cota .cota-l { display: flex; gap: 8px; align-items: baseline; }
-.cota .barra { height: 6px; background: #ffffff12; border-radius: 4px; overflow: hidden; } .cota .barra.fina { height: 3px; } .cota .barra i { display: block; height: 100%; }
-.cota button { justify-self: start; margin-top: 4px; }
+.pai-bloco .pai-nome { font-size: 13.5px; } .pai-bloco .pai-nome a { font-weight: 700; }
+.pai-bloco .pai-met { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.pai-bloco .mt { background: #00000033; border-radius: 8px; padding: 8px 10px; } .pai-bloco .mt .v { font-size: 16px; font-weight: 700; } .pai-bloco .mt .l { font-size: 10.5px; color: var(--fraco); text-transform: uppercase; letter-spacing: .04em; margin-top: 2px; }
+.pai-bloco .pai-camp { font-size: 12.5px; display: grid; gap: 3px; } .pai-bloco .sel { user-select: all; }
+@media (max-width: 640px) { .pai-bloco .pai-met { grid-template-columns: repeat(3, 1fr); } }
