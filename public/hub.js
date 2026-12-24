@@ -3,6 +3,7 @@
 
 // Para incluir um app novo, acrescente uma linha aqui.
 const APPS = [
+  { id: 'painel', nome: 'Lançamentos', href: '/painel/', desc: 'Cada oferta em cada país: o que está pronto, o que falta e quanto deu o teste.', status: statusPainel, admin: true },
   { id: 'esteira', nome: 'Esteira de Repertório', href: '/esteira/', desc: 'Minerar, dissecar e guardar no Swipe os criativos escalados.', status: statusEsteira },
   { id: 'ofertas', nome: 'Ofertas', href: '/ofertas/', desc: 'Da mineração ao teste, com o Caçador e o placar de acerto.', status: statusOfertas },
   { id: 'testes', nome: 'Testes A/B', href: '/testes/', desc: 'Duas páginas, um link só, e cada venda dizendo de qual página veio.', status: statusTestes },
@@ -52,6 +53,12 @@ async function statusCriativos() {
   return [`<b>${p.vencedoresSemana}</b> vencedores na semana`, aprovar ? `${aprovar} pra aprovar` : `${d.criativos.filter((c) => ['no_ar', 'meio'].includes(c.status)).length} no ar`];
 }
 
+async function statusPainel() {
+  const d = await api('/api/painel');
+  const m = d.ofertas.flatMap((o) => o.mercados);
+  return [`<b>${m.filter((x) => x.fase === 'rodando').length}</b> rodando`, `${m.filter((x) => x.fase === 'preparo').length} em preparo, ${m.filter((x) => x.fase === 'fila').length} na fila`];
+}
+
 async function login() {
   const users = await api('/api/usuarios');
   let sel = users.find((u) => u.papel === 'admin')?.id || users[0]?.id;
@@ -74,6 +81,7 @@ async function hub() {
   if (!token) return login();
   let eu;
   try { eu = (await api('/api/eu')).usuario; } catch { return; }
+  const apps = APPS.filter((a) => !a.admin || eu.papel === 'admin');
   const h = new Date().getHours();
   const saud = h < 5 ? 'Boa noite' : h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
   const data = new Date().toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
@@ -85,7 +93,7 @@ async function hub() {
     </header>
     <p class="hub-hello">${saud}, ${esc(eu.nome.split(' ')[0])}. <span>${data.charAt(0).toUpperCase() + data.slice(1)}.</span></p>
     <nav class="hub-apps" aria-label="Apps">
-      ${APPS.map((a) => `<a class="hub-app" href="${a.href}">
+      ${apps.map((a) => `<a class="hub-app" href="${a.href}">
         <span class="hub-name"><span>${esc(a.nome)}</span></span>
         <span class="hub-desc">${esc(a.desc)}</span>
         <span class="hub-status" id="st-${a.id}"><span class="muted">…</span></span>
@@ -94,7 +102,7 @@ async function hub() {
     <p class="hub-foot">Cada app novo da operação entra nesta lista.</p>
   </div>`;
   $('#sair').onclick = sair;
-  APPS.forEach(async (a) => {
+  apps.forEach(async (a) => {
     try { const [l1, l2] = await a.status(); $(`#st-${a.id}`).innerHTML = `<span>${l1}</span><span class="muted">${l2}</span>`; }
     catch { $(`#st-${a.id}`).innerHTML = ''; }
   });

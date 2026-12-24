@@ -1,0 +1,952 @@
+{
+ "pisoRoas": 1.6,
+ "atualizado": "24/12, 13h",
+ "periodo": "25/09 a 24/12",
+ "etapas": [
+  {
+   "id": "pesquisa",
+   "nome": "Pesquisa"
+  },
+  {
+   "id": "pagina",
+   "nome": "Página"
+  },
+  {
+   "id": "kit",
+   "nome": "Entregáveis"
+  },
+  {
+   "id": "bonus",
+   "nome": "Bônus"
+  },
+  {
+   "id": "anuncios",
+   "nome": "Anúncios"
+  },
+  {
+   "id": "bump",
+   "nome": "Order bump"
+  },
+  {
+   "id": "checkout",
+   "nome": "Checkout"
+  },
+  {
+   "id": "legais",
+   "nome": "Pixel e legais"
+  },
+  {
+   "id": "noar",
+   "nome": "No ar"
+  },
+  {
+   "id": "teste",
+   "nome": "Teste pago"
+  },
+  {
+   "id": "upsell",
+   "nome": "Upsell"
+  }
+ ],
+ "agora": [
+  {
+   "quem": "Claude",
+   "texto": "Terminar os 8 materiais do nervo vago em francês, italiano e polonês",
+   "onde": "Nervo Vago"
+  },
+  {
+   "quem": "Claude",
+   "texto": "4 anúncios e 1 order bump por língua, já com a marca nova",
+   "onde": "Nervo Vago"
+  },
+  {
+   "quem": "Você",
+   "texto": "Escolher o domínio e liberar checkout, pixel e publicação",
+   "onde": "Nervo Vago"
+  },
+  {
+   "quem": "Você",
+   "texto": "Enviar as aulas gravadas e o bônus surpresa da comunidade",
+   "onde": "Nervo Vago"
+  },
+  {
+   "quem": "Claude",
+   "texto": "Baralho da Constelação em alemão, francês, italiano e polonês",
+   "onde": "Constelação Familiar"
+  }
+ ],
+ "ofertas": [
+  {
+   "id": "KSN",
+   "nome": "Nervo Vago",
+   "nota": "4.161 compradores no Brasil praticamente sem upsell. É a primeira a virar versão europeia Premium.",
+   "funil": {
+    "compradores": 4161,
+    "front": 40.84,
+    "bump": 0.487,
+    "taxaUpsell": 0.009,
+    "upsell": 0.19,
+    "arpu": 41.03
+   },
+   "mercados": [
+    {
+     "id": "br",
+     "pais": "Brasil",
+     "sigla": "BR",
+     "fase": "pausado",
+     "produto": "Kit Regulação do Sistema Nervoso",
+     "preco": "R$ 37",
+     "falta": [
+      "Upsell de ticket alto com VSL",
+      "Retestar com criativo novo quando a frequência baixar"
+     ],
+     "resultado": "Vendeu volume, mas ficou em ROAS 1,20 sem upsell que segurasse.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "falta"
+     },
+     "metricas": {
+      "gasto": 2572.79,
+      "vendas": 384,
+      "cpa": 6.7,
+      "roas": 1.2,
+      "arpu": 8.02,
+      "cpc": 0.31,
+      "cpm": 12.06,
+      "ctr": 0.0394,
+      "conv": 0.0656,
+      "ativas": 0
+     }
+    },
+    {
+     "id": "de",
+     "pais": "Alemanha e Áustria",
+     "sigla": "DE",
+     "fase": "preparo",
+     "produto": "Ruhe in der Sitzung",
+     "preco": "24 €",
+     "falta": [
+      "4 imagens de anúncio e textos",
+      "1 order bump traduzido",
+      "Produto e checkout na Stripe",
+      "Pixel, termos, privacidade e reembolso no idioma",
+      "Publicar a página num domínio",
+      "Aulas gravadas com legenda e a comunidade (você)"
+     ],
+     "resultado": "Primeira onda: US$50 em 2 dias. Com 2 vendas ou mais, monta o funil. Com 1, mais um dia. Com 0 e pouco checkout, corta.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "voce",
+      "teste": "falta",
+      "upsell": "nao"
+     },
+     "metricas": null
+    },
+    {
+     "id": "fr",
+     "pais": "França",
+     "sigla": "FR",
+     "fase": "preparo",
+     "produto": "Calme en Séance",
+     "preco": "19 €",
+     "falta": [
+      "Baralho de 64 cartas e os 7 materiais: tradução em andamento",
+      "4 imagens de anúncio e textos",
+      "1 order bump traduzido",
+      "Produto e checkout na Stripe",
+      "Pixel, termos, privacidade e reembolso no idioma",
+      "Publicar a página num domínio",
+      "Aulas gravadas com legenda e a comunidade (você)"
+     ],
+     "resultado": "Primeira onda: US$50 em 2 dias. Com 2 vendas ou mais, monta o funil. Com 1, mais um dia. Com 0 e pouco checkout, corta.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "andando",
+      "bonus": "ok",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "voce",
+      "teste": "falta",
+      "upsell": "nao"
+     },
+     "metricas": null
+    },
+    {
+     "id": "it",
+     "pais": "Itália",
+     "sigla": "IT",
+     "fase": "preparo",
+     "produto": "Calma in Seduta",
+     "preco": "17 €",
+     "falta": [
+      "Baralho de 64 cartas e os 7 materiais: tradução em andamento",
+      "4 imagens de anúncio e textos",
+      "1 order bump traduzido",
+      "Produto e checkout na Stripe",
+      "Pixel, termos, privacidade e reembolso no idioma",
+      "Publicar a página num domínio",
+      "Aulas gravadas com legenda e a comunidade (você)"
+     ],
+     "resultado": "Primeira onda: US$50 em 2 dias. Com 2 vendas ou mais, monta o funil. Com 1, mais um dia. Com 0 e pouco checkout, corta.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "andando",
+      "bonus": "ok",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "voce",
+      "teste": "falta",
+      "upsell": "nao"
+     },
+     "metricas": null
+    },
+    {
+     "id": "pl",
+     "pais": "Polônia",
+     "sigla": "PL",
+     "fase": "preparo",
+     "produto": "Spokój w Sesji",
+     "preco": "79 zł",
+     "falta": [
+      "Baralho de 64 cartas e os 7 materiais: tradução em andamento",
+      "4 imagens de anúncio e textos",
+      "1 order bump traduzido",
+      "Produto e checkout na Stripe",
+      "Pixel, termos, privacidade e reembolso no idioma",
+      "Publicar a página num domínio",
+      "Aulas gravadas com legenda e a comunidade (você)"
+     ],
+     "resultado": "Primeira onda: US$50 em 2 dias. Com 2 vendas ou mais, monta o funil. Com 1, mais um dia. Com 0 e pouco checkout, corta.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "andando",
+      "bonus": "ok",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "voce",
+      "teste": "falta",
+      "upsell": "nao"
+     },
+     "metricas": null
+    },
+    {
+     "id": "pt",
+     "pais": "Portugal",
+     "sigla": "PT",
+     "fase": "cortado",
+     "produto": "Kit Regulação do Sistema Nervoso",
+     "preco": "9 a 19 €",
+     "falta": [
+      "Refazer com a página Premium antes de testar de novo"
+     ],
+     "resultado": "1 venda no teste. A página antiga convertia 1,7% das visitas.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "ok"
+     },
+     "metricas": {
+      "gasto": 70.22,
+      "vendas": 1,
+      "cpa": 70.22,
+      "roas": 0.27,
+      "arpu": 19.1,
+      "cpc": 1.05,
+      "cpm": 27.13,
+      "ctr": 0.0259,
+      "conv": 0.0172,
+      "ativas": 0
+     }
+    },
+    {
+     "id": "es",
+     "pais": "Espanha",
+     "sigla": "ES",
+     "fase": "fila",
+     "produto": "Kit de Regulación del Sistema Nervioso",
+     "preco": "19,90 €",
+     "falta": [
+      "Página Premium em espanhol",
+      "Os 8 materiais em espanhol",
+      "Mockups (cerca de 650 créditos)"
+     ],
+     "resultado": "Produto já cadastrado na Stripe.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    },
+    {
+     "id": "us",
+     "pais": "EUA em inglês",
+     "sigla": "US",
+     "fase": "fila",
+     "produto": "",
+     "preco": "",
+     "falta": [
+      "Maior mercado do ranking. Precisa de tudo em inglês"
+     ],
+     "resultado": "Primeiro lugar no ranking de países da pesquisa.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    },
+    {
+     "id": "nl",
+     "pais": "Holanda",
+     "sigla": "NL",
+     "fase": "fila",
+     "produto": "",
+     "preco": "",
+     "falta": [],
+     "resultado": "",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    }
+   ]
+  },
+  {
+   "id": "CFAM",
+   "nome": "Constelação Familiar",
+   "nota": "A oferta com o melhor upsell: R$ 17,74 a mais por comprador. Portugal tem o melhor retorno.",
+   "funil": {
+    "compradores": 3481,
+    "front": 48.25,
+    "bump": 0.431,
+    "taxaUpsell": 0.117,
+    "upsell": 17.74,
+    "arpu": 65.99
+   },
+   "mercados": [
+    {
+     "id": "br",
+     "pais": "Brasil",
+     "sigla": "BR",
+     "fase": "rodando",
+     "produto": "Baralho da Constelação Familiar",
+     "preco": "R$ 37",
+     "falta": [
+      "Subir a taxa do upsell: no cartão é 20,3%, no Pix 10,2%"
+     ],
+     "resultado": "Principal fonte de receita. ROAS abaixo do piso de 1,60.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "ok"
+     },
+     "metricas": {
+      "gasto": 23397.43,
+      "vendas": 3096,
+      "cpa": 7.56,
+      "roas": 1.4,
+      "arpu": 10.56,
+      "cpc": 0.37,
+      "cpm": 11.86,
+      "ctr": 0.0325,
+      "conv": 0.0618,
+      "ativas": 6
+     }
+    },
+    {
+     "id": "pt",
+     "pais": "Portugal",
+     "sigla": "PT",
+     "fase": "rodando",
+     "produto": "Baralho da Constelação Familiar",
+     "preco": "9 a 19,90 €",
+     "falta": [
+      "Página no visual Premium com carrossel de fotos"
+     ],
+     "resultado": "Acima do piso de 1,60 e com espaço para crescer.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "ok"
+     },
+     "metricas": {
+      "gasto": 2983.44,
+      "vendas": 177,
+      "cpa": 16.86,
+      "roas": 1.63,
+      "arpu": 27.51,
+      "cpc": 0.86,
+      "cpm": 18.51,
+      "ctr": 0.0216,
+      "conv": 0.056,
+      "ativas": 1
+     }
+    },
+    {
+     "id": "uses",
+     "pais": "EUA em espanhol",
+     "sigla": "US-ES",
+     "fase": "rodando",
+     "produto": "Baraja de Constelación Familiar",
+     "preco": "US$",
+     "falta": [
+      "CPM alto: precisa de página que converta mais"
+     ],
+     "resultado": "CPA alto para o ticket. Em observação com limite de US$30 sem venda.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "ok"
+     },
+     "metricas": {
+      "gasto": 566.73,
+      "vendas": 18,
+      "cpa": 31.48,
+      "roas": 0.9,
+      "arpu": 28.25,
+      "cpc": 1.77,
+      "cpm": 74.15,
+      "ctr": 0.042,
+      "conv": 0.0584,
+      "ativas": 5
+     }
+    },
+    {
+     "id": "es",
+     "pais": "Espanha",
+     "sigla": "ES",
+     "fase": "pausado",
+     "produto": "Baraja de Constelación Familiar",
+     "preco": "9 a 27 €",
+     "falta": [
+      "Página Premium antes de testar de novo"
+     ],
+     "resultado": "Empatou, com poucas vendas.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "ok"
+     },
+     "metricas": {
+      "gasto": 308.22,
+      "vendas": 11,
+      "cpa": 28.02,
+      "roas": 1.03,
+      "arpu": 28.89,
+      "cpc": 0.89,
+      "cpm": 38.85,
+      "ctr": 0.0436,
+      "conv": 0.0355,
+      "ativas": 0
+     }
+    },
+    {
+     "id": "en",
+     "pais": "Inglês",
+     "sigla": "EN",
+     "fase": "cortado",
+     "produto": "Family Constellation Deck",
+     "preco": "US$ 17 a 27",
+     "falta": [
+      "Oferta nova em inglês, não reaproveitar a atual"
+     ],
+     "resultado": "Não pagou o tráfego.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "ok"
+     },
+     "metricas": {
+      "gasto": 632.27,
+      "vendas": 13,
+      "cpa": 48.64,
+      "roas": 0.32,
+      "arpu": 15.35,
+      "cpc": 0.8,
+      "cpm": 14.19,
+      "ctr": 0.0177,
+      "conv": 0.023,
+      "ativas": 0
+     }
+    },
+    {
+     "id": "de",
+     "pais": "Alemanha e Áustria",
+     "sigla": "DE",
+     "fase": "fila",
+     "produto": "",
+     "preco": "",
+     "falta": [],
+     "resultado": "",
+     "etapas": {
+      "pesquisa": "falta",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    },
+    {
+     "id": "fr",
+     "pais": "França",
+     "sigla": "FR",
+     "fase": "fila",
+     "produto": "",
+     "preco": "",
+     "falta": [],
+     "resultado": "",
+     "etapas": {
+      "pesquisa": "falta",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    },
+    {
+     "id": "it",
+     "pais": "Itália",
+     "sigla": "IT",
+     "fase": "fila",
+     "produto": "",
+     "preco": "",
+     "falta": [],
+     "resultado": "",
+     "etapas": {
+      "pesquisa": "falta",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    },
+    {
+     "id": "pl",
+     "pais": "Polônia",
+     "sigla": "PL",
+     "fase": "fila",
+     "produto": "",
+     "preco": "",
+     "falta": [],
+     "resultado": "",
+     "etapas": {
+      "pesquisa": "falta",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    }
+   ]
+  },
+  {
+   "id": "RADICIG",
+   "nome": "Radiestesia Cigana",
+   "nota": "O upsell do curso melhorou mês a mês: 8,6% em outubro, 12,4% em novembro e 15% em dezembro.",
+   "funil": {
+    "compradores": 1868,
+    "front": 41.61,
+    "bump": 0.329,
+    "taxaUpsell": 0.051,
+    "upsell": 6.79,
+    "arpu": 48.4
+   },
+   "mercados": [
+    {
+     "id": "br",
+     "pais": "Brasil",
+     "sigla": "BR",
+     "fase": "pausado",
+     "produto": "Radiestesia Cigana",
+     "preco": "R$ 37",
+     "falta": [
+      "Criativo novo para retomar volume"
+     ],
+     "resultado": "ROAS 1,20 no período, com o curso ainda no começo.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "ok"
+     },
+     "metricas": {
+      "gasto": 6882.08,
+      "vendas": 988,
+      "cpa": 6.97,
+      "roas": 1.2,
+      "arpu": 8.33,
+      "cpc": 0.34,
+      "cpm": 9.7,
+      "ctr": 0.0282,
+      "conv": 0.0638,
+      "ativas": 0
+     }
+    },
+    {
+     "id": "pt",
+     "pais": "Portugal",
+     "sigla": "PT",
+     "fase": "fila",
+     "produto": "",
+     "preco": "",
+     "falta": [],
+     "resultado": "",
+     "etapas": {
+      "pesquisa": "falta",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    },
+    {
+     "id": "es",
+     "pais": "Espanha",
+     "sigla": "ES",
+     "fase": "fila",
+     "produto": "",
+     "preco": "",
+     "falta": [],
+     "resultado": "",
+     "etapas": {
+      "pesquisa": "falta",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    },
+    {
+     "id": "it",
+     "pais": "Itália",
+     "sigla": "IT",
+     "fase": "fila",
+     "produto": "",
+     "preco": "",
+     "falta": [],
+     "resultado": "",
+     "etapas": {
+      "pesquisa": "falta",
+      "pagina": "falta",
+      "kit": "falta",
+      "bonus": "falta",
+      "anuncios": "falta",
+      "bump": "falta",
+      "checkout": "falta",
+      "legais": "falta",
+      "noar": "falta",
+      "teste": "falta",
+      "upsell": "falta"
+     },
+     "metricas": null
+    }
+   ]
+  },
+  {
+   "id": "ARTJUNG",
+   "nome": "Arteterapia Junguiana",
+   "nota": "O maior order bump depois da Chinesa: 6 em cada 10 compradores levam. Falta o upsell.",
+   "funil": {
+    "compradores": 1628,
+    "front": 51.91,
+    "bump": 0.611,
+    "taxaUpsell": 0.012,
+    "upsell": 0.25,
+    "arpu": 52.16
+   },
+   "mercados": [
+    {
+     "id": "br",
+     "pais": "Brasil",
+     "sigla": "BR",
+     "fase": "pausado",
+     "produto": "",
+     "preco": "",
+     "falta": [
+      "Upsell de ticket alto",
+      "Lateralizar para fora só depois das 2 primeiras"
+     ],
+     "resultado": "ROAS 1,04 no período.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "falta"
+     },
+     "metricas": {
+      "gasto": 1060.62,
+      "vendas": 112,
+      "cpa": 9.47,
+      "roas": 1.04,
+      "arpu": 9.86,
+      "cpc": 0.33,
+      "cpm": 11.65,
+      "ctr": 0.0355,
+      "conv": 0.0451,
+      "ativas": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "ARTDQ",
+   "nome": "Arte p/ Dependentes Químicos",
+   "nota": "Metade leva o order bump. O upsell atual é barato (R$ 19,90).",
+   "funil": {
+    "compradores": 1105,
+    "front": 41.89,
+    "bump": 0.501,
+    "taxaUpsell": 0.045,
+    "upsell": 0.73,
+    "arpu": 42.62
+   },
+   "mercados": [
+    {
+     "id": "br",
+     "pais": "Brasil",
+     "sigla": "BR",
+     "fase": "pausado",
+     "produto": "",
+     "preco": "",
+     "falta": [
+      "Trocar a masterclass barata por ticket alto"
+     ],
+     "resultado": "Não pagou o tráfego no período.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "falta"
+     },
+     "metricas": {
+      "gasto": 783.08,
+      "vendas": 76,
+      "cpa": 10.3,
+      "roas": 0.85,
+      "arpu": 8.74,
+      "cpc": 0.22,
+      "cpm": 8.72,
+      "ctr": 0.0403,
+      "conv": 0.0329,
+      "ativas": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "AFRI",
+   "nome": "Constelação Africana",
+   "nota": "Pouco volume, mas ticket parecido com a Familiar.",
+   "funil": {
+    "compradores": 180,
+    "front": 49.5,
+    "bump": null,
+    "taxaUpsell": 0,
+    "upsell": 0,
+    "arpu": 49.5
+   },
+   "mercados": [
+    {
+     "id": "br",
+     "pais": "Brasil",
+     "sigla": "BR",
+     "fase": "pausado",
+     "produto": "",
+     "preco": "",
+     "falta": [
+      "Usar o curso da Constelação como upsell"
+     ],
+     "resultado": "Uma campanha só, com 38 vendas.",
+     "etapas": {
+      "pesquisa": "ok",
+      "pagina": "ok",
+      "kit": "ok",
+      "bonus": "ok",
+      "anuncios": "ok",
+      "bump": "ok",
+      "checkout": "ok",
+      "legais": "ok",
+      "noar": "ok",
+      "teste": "ok",
+      "upsell": "falta"
+     },
+     "metricas": {
+      "gasto": 315.01,
+      "vendas": 38,
+      "cpa": 8.29,
+      "roas": 1.17,
+      "arpu": 9.66,
+      "cpc": 0.36,
+      "cpm": 8.05,
+      "ctr": 0.0226,
+      "conv": 0.0507,
+      "ativas": 0
+     }
+    }
+   ]
+  }
+ ]
+}
