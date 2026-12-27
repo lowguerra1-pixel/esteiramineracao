@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guia de copy · Criativos</title>
+<style>
+  :root { --bg:#16202A; --card:#1D2934; --line:#2E3D4B; --tx:#E8EDF2; --mut:#93A3B3; --ok:#2EE59D; --bad:#FF7A7A; --warn:#FFD23F }
+  * { box-sizing:border-box } body { margin:0; background:var(--bg); color:var(--tx); font:16px/1.5 -apple-system,"Segoe UI",Roboto,sans-serif }
+  header { display:flex; gap:16px; align-items:baseline; padding:18px 20px; border-bottom:1px solid var(--line) } h1 { font-size:20px; margin:0 } header a { margin-left:auto; color:var(--mut) }
+  main { max-width:900px; margin:0 auto; padding:20px; display:grid; gap:28px } h2 { font-size:17px; margin:0 0 6px } p { margin:0 0 12px } .mut { color:var(--mut); font-size:14px }
+  .of { display:flex; gap:12px; align-items:center; padding:12px 0; border-top:1px solid var(--line); flex-wrap:wrap } .of b { min-width:90px } .of span { flex:1; min-width:200px } .ok { color:var(--ok) } .bad { color:var(--bad) }
+  button { font:inherit; min-height:44px; padding:0 16px; border-radius:8px; border:1px solid var(--line); background:transparent; color:var(--tx); cursor:pointer } button.p { background:var(--ok); border-color:var(--ok); color:#0C1B14; font-weight:600 } button:disabled { opacity:.5 }
+  textarea,select,input { font:inherit; width:100%; background:#111A22; color:var(--tx); border:1px solid var(--line); border-radius:8px; padding:10px 12px } textarea { min-height:320px; resize:vertical } #pedido { min-height:80px }
+  .lin { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-bottom:10px } label { font-size:14px; color:var(--mut) } :focus-visible { outline:2px solid var(--ok); outline-offset:2px }
+  .res { background:var(--card); border-radius:10px; padding:18px; white-space:pre-wrap; overflow-wrap:anywhere } .res h3 { margin:16px 0 4px; font-size:14px; color:var(--mut) } .res h3:first-child { margin-top:0 } .fala { font-size:18px }
+  @media (max-width:640px) { .lin { grid-template-columns:1fr } }
+</style>
+</head>
+<body>
+<header><h1>Guia de copy</h1><a href="/criativos/">Voltar ao app</a></header>
+<main id="m"><p>Carregando…</p></main>
+<script type="module">
+const token = localStorage.getItem('esteira.token');
+const $ = (s) => document.querySelector(s); const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+async function api(u, method = 'GET', body) { const r = await fetch(u, { method, headers: { authorization: 'Bearer ' + token, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body && JSON.stringify(body) }); const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.erro || 'Erro ' + r.status); return j; }
+let d, edit = null;
+function tela() {
+  const g = d.ofertas;
+  $('#m').innerHTML = `
+  <section><h2>${d.versao ? 'Guia carregado' : 'Guia não carregado'}</h2>
+    <p class="${d.versao ? 'mut' : 'bad'}">${d.versao ? `Versão ${d.versao}. Ela fica gravada em cada criativo.` : 'Sem o guia, o Diretor de Copy não escreve.'} ${d.pausados ? 'Os agentes estão pausados: a fila não anda até você religar em Ajustes.' : ''}</p>
+    <button data-ed="${d.idGuia}">Ver e editar o guia</button></section>
+  <section><h2>Ofertas</h2><p class="mut">Cada oferta precisa do kit (fatos do produto e mercado) e da pesquisa de público.</p>
+    ${g.map((o) => `<div class="of"><b>${esc(o.id)}</b><span>${esc(o.nome)}<br><small class="${o.falta ? 'bad' : 'ok'}">${o.falta ? esc(o.falta) : 'Pronta para escrever'}</small></span><button data-ed="${o.idKit}">${o.kit ? 'Editar kit' : 'Criar kit'}</button></div>`).join('')}</section>
+  <section id="ed" ${edit ? '' : 'hidden'}></section>
+  <section><h2>Testar sem gravar</h2><p class="mut">Escreve e revisa um criativo agora. Não cria card e não mexe na fila. Usa crédito da API.</p>
+    <div class="lin"><label>Oferta<select id="of">${g.map((o) => `<option ${o.falta ? 'disabled' : ''}>${esc(o.id)}</option>`).join('')}</select></label><label>Tipo<select id="tipo"><option value="zero">Do zero</option><option value="variacao">Variação</option></select></label><label>Criativo pai (só variação)<input id="pai" placeholder="código do criativo"></label></div>
+    <label>Pedido (opcional)<textarea id="pedido" placeholder="Ex.: persona terapeuta que atende online"></textarea></label><p></p>
+    <button class="p" id="go" ${g.some((o) => !o.falta) ? '' : 'disabled'}>Escrever um teste</button></section>
+  <section id="res"></section>`;
+  document.querySelectorAll('[data-ed]').forEach((b) => b.onclick = () => { edit = b.dataset.ed; editor(); $('#ed').scrollIntoView({ behavior: 'smooth' }); });
+  $('#go').onclick = async () => { try { await api('/api/cr/guia/teste', 'POST', { ofertaId: $('#of').value, tipo: $('#tipo').value, pedido: $('#pedido').value, paiId: $('#pai').value.trim() || null }); espera(); } catch (e) { $('#res').innerHTML = `<p class="bad">${esc(e.message)}</p>`; } };
+  if (edit) editor(); resultado(d.teste);
+}
+function editor() {
+  const ehGuia = edit === d.idGuia, o = d.ofertas.find((x) => x.idKit === edit); const el = $('#ed'); el.hidden = false;
+  el.innerHTML = `<h2>${ehGuia ? 'Guia de copy' : 'Kit da oferta ' + esc(o.id)}</h2>${ehGuia ? '' : '<p class="mut">Duas linhas viram checagem automática. Separe os itens com | e use / quando qualquer um servir:<br>EXIGIR NA FALA: whatsapp | manual | imprimir / celular<br>PROIBIR NA FALA: reais | cura</p>'}<textarea id="tx" aria-label="Texto"></textarea><p></p><button class="p" id="sv">Salvar</button>`;
+  $('#tx').value = ehGuia ? d.texto : o.kit;
+  $('#sv').onclick = async () => { $('#sv').disabled = true; try { await api('/api/cr/biblioteca/' + edit, 'PUT', { categoria: 'guia', titulo: ehGuia ? 'Guia de copy' : 'Kit ' + o.id, texto: $('#tx').value, peso: 'guia' }); edit = null; await ler(); } catch (e) { alertar(e.message); $('#sv').disabled = false; } };
+}
+const alertar = (t) => { const p = document.createElement('p'); p.className = 'bad'; p.textContent = t; $('#ed').append(p); };
+function resultado(t) {
+  const el = $('#res'); if (!t || !t.estado) { el.innerHTML = ''; return; }
+  if (t.estado === 'escrevendo') { el.innerHTML = '<h2>Resultado</h2><p>Escrevendo e revisando. Leva de 1 a 4 minutos.</p>'; return; }
+  if (t.estado === 'erro') { el.innerHTML = `<h2>Resultado</h2><p class="bad">${esc(t.erro)}</p>`; return; }
+  const f = t.ficha || {}, r = t.revisao || {}; const b = (h, x) => x ? `<h3>${h}</h3>${esc(x)}` : '';
+  el.innerHTML = `<h2>${r.ok ? '<span class="ok">Passou no revisor</span>' : '<span class="bad">Não passou no revisor</span>'}</h2><p class="mut">Guia ${esc(t.guia)} · ${t.voltas.length} ${t.voltas.length === 1 ? 'versão' : 'versões'} · ${t.chamadas} chamadas · US$ ${t.custo} · ${t.segundos} s</p>
+  <div class="res"><h3>Fala</h3><span class="fala">${esc(f.fala)}</span>${b('Persona', f.persona)}${b('Ideia', f.ideia)}${b('Mecanismo', f.mecanismo)}${b('Hook visual', (f.hook_visual || []).map((x, i) => `${i + 1}. ${x}`).join('\n'))}${b('Título na tela', f.headline)}${b('Hipótese', f.hipotese)}${b('Notas do revisor', Object.entries(r.notas || {}).map(([k, v]) => `${k} ${v}`).join(' · '))}${b('O que o revisor disse', r.motivos)}${b('Regras quebradas', (r.erros || []).join('\n'))}</div>`;
+}
+async function espera() { resultado({ estado: 'escrevendo' }); $('#go').disabled = true; for (let i = 0; i < 80; i++) { await new Promise((r) => setTimeout(r, 5000)); const n = await api('/api/cr/guia').catch(() => null); if (n?.teste && n.teste.estado !== 'escrevendo') { resultado(n.teste); break; } } $('#go').disabled = false; }
+async function ler() { try { d = await api('/api/cr/guia'); tela(); } catch (e) { $('#m').innerHTML = `<p class="bad">${esc(e.message)}</p><p><a href="/criativos/" style="color:var(--tx)">Entrar no app</a></p>`; } }
+ler();
+</script>
+</body>
+</html>

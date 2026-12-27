@@ -2,7 +2,7 @@
 // chama a si mesmo de novo — trabalho contínuo até esvaziar. Trava em esteira_config (cr_copy_lock) evita duas rodadas ao mesmo tempo.
 import crypto from 'node:crypto';
 import { contextoInterno } from '../../lib/api.mjs';
-import { rodarCopy } from '../../lib/criativos.mjs';
+import { rodarCopy, testarCopy } from '../../lib/criativos.mjs';
 
 export default async (req) => {
   const chave = crypto.createHmac('sha256', process.env.APP_SECRET || '').update('lastlink-criativos').digest('base64url').slice(0, 32);
@@ -10,6 +10,8 @@ export default async (req) => {
   const ctx = contextoInterno();
   const { sb, getConfig, setConfig } = ctx;
   const b = await req.json().catch(() => ({}));
+  // Teste pela tela do guia: escreve e revisa um criativo sem gravar card nem mexer na fila.
+  if (b.teste) { await testarCopy(ctx, b.teste); return new Response('ok'); }
   const cfg = await getConfig();
   const lock = cfg.cr_copy_lock;
   if (lock?.em && Date.now() - new Date(lock.em).getTime() < 12 * 60e3 && !b.forcar) { console.log('copy já rodando desde', lock.em); return new Response('ocupado'); }

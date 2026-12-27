@@ -77,3 +77,10 @@ A base de criativos da operação, o kanban de 72h e o motor de veredito. É a "
 - **Veredito automático** (regras em Ajustes): no ar há 72h com R$150 ou 5 vendas → ROAS ≥ 1,3 segue, < 1,0 morre, no meio vira "variar"; 20 vendas com ROAS ≥ 1,3 vira vencedor e abre 3 filhos de modelagem na fila; vencedor com ROAS 7d caindo 30% vs 30d vira fadiga; oferta escalando sem vencedor novo há 14 dias vira "em risco".
 - **Banco**: rodar o bloco "App Criativos" do `supabase/schema.sql`.
 - **Semente**: Ajustes › Importar aceita ofertas.csv, criativos.csv, vendas.csv e metricas.csv.
+
+## Guia de copy e revisor (27/12)
+
+- O guia e os kits de oferta ficam no banco (`esteira_cr_biblioteca`, categoria `guia`), nunca aqui: o repositório é público. Tela: `/criativos/guia.html`.
+- Sem guia, kit da oferta ou pesquisa, o Diretor de Copy não escreve. A versão do guia fica em `marcacoes.guia` de cada criativo.
+- Fluxo: escreve, checagem automática (`lib/guia.mjs`), revisor separado, até 2 correções. Passou vai para Aprovado; não passou fica em Briefing com "FORA" e o motivo. Para voltar a revisar à mão: config `aprovarSozinho: false`.
+- Testes: `node --test testes-auto/guia.test.mjs`.
